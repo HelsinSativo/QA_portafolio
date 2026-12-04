@@ -1,7 +1,5 @@
 # Módulo 2: Historias de Usuario - SauceDemo
 
-A continuación, se presentan las 5 Historias de Usuario solicitadas para la página de SauceDemo, con sus criterios de aceptación en formato Gherkin (incluyendo escenarios negativos) y su validación INVEST.
-
 ## 1. Login (Iniciar sesión)
 **Historia de Usuario:** 
 Como usuario registrado, quiero iniciar sesión con mi usuario y contraseña para acceder a mi catálogo de productos.
