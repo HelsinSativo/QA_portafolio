@@ -1,90 +1,67 @@
-1. Registro de usuario
-Historia de Usuario:
-Como cliente nuevo, quiero registrarme con mi correo electrónico para poder guardar mi historial de compras y agilizar mis futuros pagos.
+# Módulo 2: Historias de Usuario - SauceDemo
 
-Criterios de Aceptación:
+A continuación, se presentan las 5 Historias de Usuario solicitadas para la página de SauceDemo, con sus criterios de aceptación en formato Gherkin (incluyendo escenarios negativos) y su validación INVEST.
 
-Dado que estoy en la pantalla de registro,
+## 1. Login (Iniciar sesión)
+**Historia de Usuario:** 
+Como usuario registrado, quiero iniciar sesión con mi usuario y contraseña para acceder a mi catálogo de productos.
 
-Cuando ingreso un correo con formato inválido (ej. sin @) y hago clic en "Registrar",
+**Criterios de Aceptación (Gherkin):**
+* **Escenario Positivo:** Dado que estoy en la página de login, cuando ingreso el usuario `standard_user` y la contraseña `secret_sauce`, entonces el sistema me redirige a la página de inventario.
+* **Escenario Negativo (Contraseña errónea):** Dado que estoy en el login, cuando ingreso una contraseña incorrecta, entonces el sistema muestra el mensaje de error "Username and password do not match".
+* **Escenario Negativo (Usuario bloqueado):** Dado que intento entrar con el usuario `locked_out_user`, cuando ingreso la contraseña correcta, entonces el sistema muestra el mensaje "Sorry, this user has been locked out".
 
-Entonces el sistema debe mostrar un mensaje de error indicando que el correo no es válido y no permitir el registro.
+**Validación INVEST:** 
+* **I**ndependiente: Sí, no depende de otras historias.
+* **N**egociable: Sí, se puede discutir el diseño.
+* **V**aliosa: Sí, permite el acceso al sistema.
+* **E**stimable: Sí, es fácil de calcular.
+* **S**mall (Pequeña): Sí, es una sola pantalla.
+* **T**estable: Sí, se puede automatizar.
 
-Dado que estoy en la pantalla de registro,
+## 2. Ordenar productos
+**Historia de Usuario:** 
+Como comprador, quiero ordenar los productos por nombre o precio para encontrar más rápido lo que necesito.
 
-Cuando ingreso datos válidos (correo, contraseña y nombre) y hago clic en "Registrar",
+**Criterios de Aceptación (Gherkin):**
+* **Escenario Positivo:** Dado que estoy en el inventario, cuando selecciono el filtro "Name (A to Z)", entonces los productos se ordenan alfabéticamente.
+* **Escenario Positivo:** Dado que selecciono "Price (low to high)", cuando se aplica el filtro, entonces el producto más barato aparece primero.
+* **Escenario Negativo (Bug):** Dado que inicio sesión con `problem_user`, cuando aplico un filtro de orden, entonces el sistema no ordena los productos correctamente.
 
-Entonces el sistema debe crear mi cuenta y redirigirme a la página principal con mi sesión iniciada.
+**Validación INVEST:**
+* Cumple con todos los criterios (Independiente, Negociable, Valiosa, Estimable, Small, Testable).
 
-2. Catálogo de productos
-Historia de Usuario:
-Como cliente, quiero ver un catálogo con las fotos, nombres y precios de las prendas disponibles para poder elegir qué ropa quiero comprar.
+## 3. Carrito de compras
+**Historia de Usuario:** 
+Como comprador, quiero agregar y quitar productos de mi carrito para comprar varios artículos y modificar mi pedido antes de pagar.
 
-Criterios de Aceptación:
+**Criterios de Aceptación (Gherkin):**
+* **Escenario Positivo:** Dado que estoy en el inventario, cuando hago clic en "Add to cart", entonces el ícono del carrito muestra el número "1".
+* **Escenario Positivo:** Dado que estoy en el carrito, cuando hago clic en "Remove", entonces el producto desaparece y el carrito queda vacío.
+* **Escenario Negativo (Bug):** Dado que inicio sesión con `problem_user`, cuando hago clic en "Add to cart", entonces el sistema no agrega el producto.
 
-Dado que estoy en la página principal,
+**Validación INVEST:**
+* Cumple con todos los criterios.
 
-Cuando la página termina de cargar,
+## 4. Checkout (Pago)
+**Historia de Usuario:** 
+Como comprador, quiero completar mis datos de envío y confirmar mi compra para recibir mis productos en casa.
 
-Entonces debo ver una cuadrícula con las imágenes, el nombre y el precio de cada producto.
+**Criterios de Aceptación (Gherkin):**
+* **Escenario Positivo:** Dado que tengo productos en el carrito, cuando completo mis datos y hago clic en "Continue", entonces el sistema muestra el resumen de la compra con subtotal y total.
+* **Escenario Negativo:** Dado que estoy en el formulario, cuando dejo el campo "First Name" vacío, entonces el sistema muestra un error de validación.
+* **Escenario Positivo (Fin):** Dado que estoy en el resumen, cuando hago clic en "Finish", entonces el sistema muestra el mensaje "Thank you for your order!".
 
-Dado que un producto no tiene stock disponible,
+**Validación INVEST:**
+* Cumple con todos los criterios.
 
-Cuando lo veo en el catálogo,
+## 5. Logout (Cerrar sesión)
+**Historia de Usuario:** 
+Como usuario, quiero poder cerrar mi sesión para proteger mi cuenta si uso una computadora compartida.
 
-Entonces debe mostrarse con un mensaje o etiqueta de "Agotado" y el botón de compra deshabilitado.
+**Criterios de Aceptación (Gherkin):**
+* **Escenario Positivo:** Dado que estoy logueado, cuando abro el menú y hago clic en "Logout", entonces el sistema me redirige a la página de login.
+* **Escenario Negativo (Protección):** Dado que ya cerré sesión, cuando presiono el botón "Atrás" del navegador, entonces el sistema no me deja ver el inventario.
 
-3. Búsqueda y filtro por talle
-Historia de Usuario:
-Como cliente, quiero buscar prendas por nombre y filtrarlas por talle para encontrar rápidamente la ropa que se ajuste a mí.
-
-Criterios de Aceptación:
-
-Dado que estoy en el catálogo,
-
-Cuando selecciono el filtro "Talle M",
-
-Entonces la página solo debe mostrar las prendas disponibles en talle M, ocultando el resto.
-
-Dado que estoy en la barra de búsqueda,
-
-Cuando escribo una palabra que no coincide con ningún producto (ej. "xyz"),
-
-Entonces el sistema debe mostrar el mensaje "No se encontraron resultados".
-
-4. Carrito de compras
-Historia de Usuario:
-Como cliente, quiero agregar y eliminar productos de mi carrito para comprar varias prendas a la vez y corregir mis errores antes de pagar.
-
-Criterios de Aceptación:
-
-Dado que estoy viendo la tarjeta de un producto,
-
-Cuando hago clic en "Agregar al carrito",
-
-Entonces el producto se suma al carrito y el contador numérico del ícono aumenta.
-
-Dado que tengo un producto en la pantalla del carrito,
-
-Cuando hago clic en el botón "Eliminar",
-
-Entonces el producto desaparece de la lista y el monto total del carrito se actualiza automáticamente.
-
-5. Aplicación de cupón de descuento
-Historia de Usuario:
-Como cliente, quiero ingresar un código de cupón en la pantalla de pago para poder ahorrar dinero en mi compra final.
-
-Criterios de Aceptación:
-
-Dado que estoy en la pantalla de pago con un producto de $100,
-
-Cuando ingreso un cupón válido del 20% y hago clic en "Aplicar",
-
-Entonces el total a pagar debe actualizarse a $80 y mostrarse el descuento aplicado.
-
-Dado que ingreso un cupón que ya expiró,
-
-Cuando hago clic en "Aplicar",
-
-Entonces el sistema debe mostrar un mensaje de error tipo "Cupón inválido o expirado" y mantener el precio original.
-
+**Validación INVEST:**
+* Cumple con todos los criterios.
